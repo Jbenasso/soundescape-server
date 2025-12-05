@@ -41,7 +41,7 @@ const albumValidationSchema = Joi.object({
   artist: Joi.string().min(1).max(100).required(),
   genre: Joi.string().min(1).max(50).required(),
   year: Joi.number().integer().min(1900).max(new Date().getFullYear()).required(),
-  image: Joi.string().uri().required(),
+  image: Joi.string().min(10).required(),
   description: Joi.string().min(10).max(500).required(),
   rating: Joi.number().min(1).max(5).required(),
   tracks: Joi.number().integer().min(1).required(),
