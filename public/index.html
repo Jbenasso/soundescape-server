@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundScape API Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 SoundScape API</h1>
+            <p class="tagline">Your Gateway to Musical Data</p>
+        </header>
+
+        <section class="intro">
+            <p>Welcome to the SoundScape API! This RESTful API provides access to our curated collection of iconic music albums. Use the endpoints below to retrieve, create, update, and delete album information.</p>
+        </section>
+
+        <section class="endpoints">
+            <h2>Available Endpoints</h2>
+
+            <div class="endpoint-card">
+                <div class="method get">GET</div>
+                <div class="endpoint-info">
+                    <h3>/api/albums</h3>
+                    <p>Retrieve all albums from the collection</p>
+                    <a href="/api/albums" class="try-btn" target="_blank">Try it →</a>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="method get">GET</div>
+                <div class="endpoint-info">
+                    <h3>/api/albums/:id</h3>
+                    <p>Retrieve a specific album by ID</p>
+                    <a href="/api/albums/1" class="try-btn" target="_blank">Try it →</a>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="method post">POST</div>
+                <div class="endpoint-info">
+                    <h3>/api/albums</h3>
+                    <p>Add a new album to the collection</p>
+                    <button class="try-btn" onclick="showPostExample()">See Example →</button>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="method put">PUT</div>
+                <div class="endpoint-info">
+                    <h3>/api/albums/:id</h3>
+                    <p>Update an existing album</p>
+                    <button class="try-btn" onclick="showPutExample()">See Example →</button>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="method delete">DELETE</div>
+                <div class="endpoint-info">
+                    <h3>/api/albums/:id</h3>
+                    <p>Delete an album from the collection</p>
+                    <button class="try-btn" onclick="showDeleteExample()">See Example →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="examples" style="display: none;">
+            <h2>Request Examples</h2>
+            <div id="example-content"></div>
+        </section>
+
+        <section class="schema">
+            <h2>Album Schema</h2>
+            <div class="schema-box">
+                <pre>{
+  "title": "string (1-100 chars, required)",
+  "artist": "string (1-100 chars, required)",
+  "genre": "string (1-50 chars, required)",
+  "year": "number (1900-current year, required)",
+  "image": "string (valid URL, required)",
+  "description": "string (10-500 chars, required)",
+  "rating": "number (1-5, required)",
+  "tracks": "number (min 1, required)",
+  "duration": "string (format: MM:SS or MMM:SS, required)"
+}</pre>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with ❤️ for SoundScape | <a href="https://github.com/Jbenasso/soundescape">View Client Code</a></p>
+        </footer>
+    </div>
+
+    <script>
+        function showPostExample() {
+            const exampleContent = document.getElementById('example-content');
+            const examplesSection = document.getElementById('examples');
+            
+            exampleContent.innerHTML = `
+                <h3>POST /api/albums</h3>
+                <p><strong>Request Body:</strong></p>
+                <pre>{
+  "title": "Rumours",
+  "artist": "Fleetwood Mac",
+  "genre": "Rock",
+  "year": 1977,
+  "image": "https://example.com/rumours.jpg",
+  "description": "One of the best-selling albums of all time, featuring timeless hits like 'Dreams' and 'Go Your Own Way'.",
+  "rating": 5,
+  "tracks": 11,
+  "duration": "40:01"
+}</pre>
+                <p><strong>Response (201 Created):</strong></p>
+                <pre>{
+  "_id": 11,
+  "title": "Rumours",
+  "artist": "Fleetwood Mac",
+  ...
+}</pre>
+            `;
+            examplesSection.style.display = 'block';
+            examplesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showPutExample() {
+            const exampleContent = document.getElementById('example-content');
+            const examplesSection = document.getElementById('examples');
+            
+            exampleContent.innerHTML = `
+                <h3>PUT /api/albums/1</h3>
+                <p><strong>Request Body:</strong></p>
+                <pre>{
+  "title": "Dark Side of the Moon (Remastered)",
+  "artist": "Pink Floyd",
+  "genre": "Progressive Rock",
+  "year": 1973,
+  "image": "https://example.com/dsotm-remastered.jpg",
+  "description": "A concept album exploring themes of conflict, greed, time, death, and mental illness. Remastered edition.",
+  "rating": 5,
+  "tracks": 10,
+  "duration": "42:49"
+}</pre>
+                <p><strong>Response (200 OK):</strong></p>
+                <pre>{
+  "_id": 1,
+  "title": "Dark Side of the Moon (Remastered)",
+  ...
+}</pre>
+            `;
+            examplesSection.style.display = 'block';
+            examplesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDeleteExample() {
+            const exampleContent = document.getElementById('example-content');
+            const examplesSection = document.getElementById('examples');
+            
+            exampleContent.innerHTML = `
+                <h3>DELETE /api/albums/5</h3>
+                <p><strong>Response (200 OK):</strong></p>
+                <pre>{
+  "message": "Album deleted successfully",
+  "album": {
+    "_id": 5,
+    "title": "Abbey Road",
+    "artist": "The Beatles",
+    ...
+  }
+}</pre>
+            `;
+            examplesSection.style.display = 'block';
+            examplesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
